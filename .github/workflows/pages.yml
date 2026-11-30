@@ -17,6 +17,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: portfolio
     steps:
       - uses: actions/checkout@v6
       - name: 자료 목록 만들기
@@ -29,7 +32,7 @@ jobs:
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: _site
+          path: portfolio/_site
   deploy:
     needs: build
     runs-on: ubuntu-latest

@@ -27,5 +27,5 @@
 
 - `index.html`: 사이트 전체
 - `tools/build-media.mjs`: 자료 폴더를 읽어 `media.js`를 만듦
-- `.github/workflows/pages.yml`: GitHub에 올릴 때 자동 배포
+- 저장소 맨 위 `.github/workflows/pages.yml`: GitHub에 올릴 때 자동 배포
 - `CLAUDE.md`: 작업 지침

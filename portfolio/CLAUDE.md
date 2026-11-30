@@ -20,7 +20,7 @@
 ## 자료와 목록
 - 사용자가 `자료/` 안의 폴더(이벤트배너, 백월영상, VIP로고영상, 시그니처배너, 포스터)에 파일을 넣으면 자동으로 나온다. 이름은 자유이고 제목이 된다. 자세한 규칙은 README.md.
 - `tools/build-media.mjs`가 폴더를 읽어 `media.js`(window.MEDIA)를 만든다. media.js는 손으로 고치지 않고 git에도 넣지 않는다. 사용자는 `자동 반영 켜기.bat` 또는 `자료 반영하기.bat`을 쓴다.
-- GitHub에 push하면 `.github/workflows/pages.yml`이 목록을 다시 만들고 index.html, media.js, images, videos, 자료만 배포한다.
+- GitHub에 push하면 저장소 맨 위(이 폴더의 부모)의 `.github/workflows/pages.yml`이 목록을 다시 만들고 index.html, media.js, images, videos, 자료만 배포한다.
 - 인터넷 주소에서는 빈 자리 표시를 숨긴다(스크립트의 `live`). 로컬 파일이나 localhost에서는 보인다.
 - 기존 영상 작업 6개(THE LEAGUE AIR 등)는 index.html에 남아 있고 `videos/`의 같은 이름 mp4를 쓴다. 사이트에서는 파일이 있는 것만 보인다.
 - 작업 설명은 사용자가 준 사실만 쓴다. 수치, 고객사, 후기는 지어내지 않는다.
@@ -47,7 +47,7 @@
 - 데스크톱 1280x800과 모바일 390x844 두 화면에서 확인한다.
 
 ## 배포 (GitHub Pages)
-1. GitHub Desktop으로 이 폴더를 공개 저장소 `portfolio`(계정 `mominkook12-coder`)로 올린다.
+1. 저장소는 이 폴더의 부모 폴더(`portfolio`)이고 공개 저장소 `mominkook12-coder/portfolio`에 연결돼 있다. 이 폴더는 저장소 안의 `portfolio/`다.
 2. 저장소 Settings → Pages → Source를 GitHub Actions로 고른다.
 3. push할 때마다 자동 배포된다. 주소는 `https://mominkook12-coder.github.io/portfolio/`.
 4. 도메인은 Settings → Pages → Custom domain에 먼저 넣고 DNS를 설정한다. Actions 배포라 CNAME 파일은 필요 없다.
