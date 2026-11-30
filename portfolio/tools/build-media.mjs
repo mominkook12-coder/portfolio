@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { previews } from './previews.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const IMAGE = new Set(['.jpg', '.jpeg', '.png', '.webp', '.gif', '.avif']);
@@ -25,13 +26,21 @@ const stem = (name) => name.slice(0, name.length - path.extname(name).length);
 // 이름이 숫자뿐이면 '포스터 1'처럼 보여준다
 const title = (name, label) => /^\d+$/.test(stem(name)) ? label + ' ' + Number(stem(name)) : stem(name).replace(/^\d+\s*[_.\-]\s*/, '').replace(/_/g, ' ').trim() || stem(name);
 
+// "(팬더티비_뮤즈) 시가"는 제목 "시가", 팀 "뮤즈", 소속 "팬더티비 뮤즈"로 나눈다. "[아르쥬 포스터] ..."도 같다
+function split(name, label) {
+  const m = /^(?:\d+\s*[_.\-]\s*)?[([]([^)\]]+)[)\]]\s*(.+)$/.exec(stem(name));
+  if (!m) return { title: title(name, label) };
+  const by = m[1].replace(/_/g, ' ').replace(/\s*포스터$/, '').trim(), team = by.split(/\s+/).pop();
+  return { title: m[2].replace(/_/g, ' ').trim(), by, team };
+}
+
 function list(dir) {
   if (!fs.existsSync(dir)) return [];
   return fs.readdirSync(dir, { withFileTypes: true }).filter((e) => e.isFile() && !/^[.~]/.test(e.name)).map((e) => e.name).sort(order);
 }
 
 function build() {
-  const media = {}, notes = [];
+  const media = {}, notes = [], prev = previews(ROOT);
   for (const [key, { dir, kind, label }] of Object.entries(FOLDERS)) {
     const full = path.join(ROOT, '자료', dir);
     fs.mkdirSync(full, { recursive: true });
@@ -47,7 +56,7 @@ function build() {
         if (!(partner && (e === '.txt' || IMAGE.has(e)))) notes.push(`건너뜀: ${dir}/${name} (${[...kind].map((x) => x.slice(1)).join(', ')}만 됩니다)`);
         continue;
       }
-      const item = { src: url('자료', dir, name), title: title(name, label) };
+      const item = { src: url('자료', dir, name), ...split(name, label) };
       if (VIDEO.has(e)) item.video = true;
       const text = names.find((n) => ext(n) === '.txt' && stem(n) === stem(name));
       if (text) {
@@ -59,6 +68,8 @@ function build() {
       if (item.video) {
         const thumb = names.find((n) => IMAGE.has(ext(n)) && stem(n) === stem(name));
         if (thumb) item.poster = url('자료', dir, thumb);
+        const made = prev.make(path.join(full, name));
+        if (made) { item.preview = url('미리보기', made.clip); if (!thumb) item.poster = url('미리보기', made.still); }
       }
       const size = fs.statSync(path.join(full, name)).size;
       if (size > 100 * MB) notes.push(`너무 큼: ${dir}/${name} (${Math.round(size / MB)}MB, GitHub은 100MB까지)`);
@@ -66,6 +77,7 @@ function build() {
       media[key].push(item);
     }
   }
+  prev.finish();
   media.files = list(path.join(ROOT, 'videos')).filter((n) => VIDEO.has(ext(n))).map((n) => url('videos', n));
   const out = '// 자동으로 만들어지는 파일입니다. 고치지 마세요. (tools/build-media.mjs)\nwindow.MEDIA = ' + JSON.stringify(media, null, 1) + ';\n';
   const file = path.join(ROOT, 'media.js');
@@ -79,6 +91,7 @@ function report({ media, notes }) {
   notes.forEach((n) => console.log('  ' + n));
 }
 
+console.log('자료를 읽는 중입니다. 새 영상은 미리보기를 만드느라 조금 걸립니다.');
 report(build());
 if (process.argv.includes('--watch')) {
   console.log('\n자료 폴더를 지켜보는 중입니다. 파일을 넣고 홈페이지를 새로고침하세요. 이 창을 닫으면 멈춥니다.');

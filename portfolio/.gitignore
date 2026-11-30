@@ -2,5 +2,6 @@
 .hallmark/
 node_modules/
 media.js
+미리보기/
 *.mov
 *.prproj
