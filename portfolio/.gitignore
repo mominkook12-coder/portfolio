@@ -1,0 +1,6 @@
+.DS_Store
+.hallmark/
+node_modules/
+media.js
+*.mov
+*.prproj

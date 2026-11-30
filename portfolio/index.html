@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>민국, 브랜드 필름과 방송 영상을 만드는 모션 디자이너</title>
+<meta name="description" content="브랜드 필름, AI 영상, 방송 시그와 전광판, 포스터를 기획부터 납품까지 만드는 모션 디자이너 민국의 포트폴리오.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@300..800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<script>
+try { document.documentElement.dataset.mode = localStorage.getItem('mode') === 'dark' ? 'dark' : 'light'; }
+catch { document.documentElement.dataset.mode = 'light'; }
+document.documentElement.dataset.view = { '#video': 'video', '#backwall': 'video', '#viplogo': 'video', '#broadcast': 'video', '#signature': 'signature', '#poster': 'poster' }[location.hash] || 'home';
+</script>
+<style>
+/* Hallmark · v2.0.0 · genre: modern-minimal · theme: custom (white ground by request) · modes: light+dark · surface: absolute · shape: four views in one file (home, video, signature, poster) · hero: Banner, an event slider, its heading read by screen readers only, by request · nav: logo left, three category links · footer: one line with Instagram · signature: dark 16:9 screens for video, light sheets for print, told apart by shape · job: hire */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: R, the slider stays because the owner asked for an event space; it pauses, and empty slides vanish once a banner lands */
+/* Hallmark · waive 79 · Banner hero, a 5:2 event slider ending at y 662, the video band opens at 726 · the owner removed the headline and button under the slider, and the next section already shows above the fold */
+/* Hallmark · dismissed 77 · the home view is short by request; the other sections live in the video and poster views */
+
+:root {
+  --color-paper: oklch(100% 0 0); --color-paper-2: oklch(97.4% 0.012 272); --color-paper-3: oklch(95.5% 0.02 272);
+  --color-ink: oklch(21% 0.035 272); --color-ink-2: oklch(35% 0.035 272); --color-muted: oklch(48% 0.03 272);
+  --color-rule: oklch(91% 0.018 272); --color-rule-2: oklch(80% 0.03 272);
+  --color-accent: oklch(50% 0.2 266); --color-accent-hover: oklch(43% 0.19 266); --color-accent-2: oklch(91% 0.045 270); --color-accent-ink: oklch(99% 0.004 270); --color-focus: oklch(52% 0.2 266);
+  --color-well: oklch(94.5% 0.018 272); --color-well-ink: oklch(30% 0.07 270); --color-well-muted: oklch(45% 0.06 270); --color-well-rule: oklch(76% 0.07 270);
+  --color-screen: oklch(19% 0.045 272); --color-screen-light: oklch(93% 0.03 270); --color-screen-ink: oklch(95% 0.01 272); --color-screen-muted: oklch(78% 0.03 270); --color-screen-rule: oklch(46% 0.06 270);
+  --color-frame-line: oklch(30% 0.07 270 / 0.06); --color-scrim: oklch(16% 0.04 272 / 0.72);
+  --color-kakao: oklch(91% 0.18 100); --color-kakao-2: oklch(86% 0.17 98); --color-kakao-ink: oklch(18% 0.02 95);
+  --font-display: "Mona Sans", "Pretendard Variable", Pretendard, ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-display);
+  --radius-card: 20px; --radius-inner: 12px; --radius-pill: 999px; --rule-hair: 1px;
+  --shadow-card: 0 20px 40px -20px oklch(30% 0.08 270 / 0.28);
+  --tracking-display: -0.03em; --weight-display: 800; --weight-strong: 700; --weight-body: 400;
+
+  --text-sm: 0.9375rem; --text-base: 1.0625rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-xxl: 2rem;
+  --text-display-s: clamp(2.25rem, 4.2vw, 3.5rem); --text-display: clamp(2.75rem, 5.8vw, 5.25rem);
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px;
+  --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1); --ease-in: cubic-bezier(0.55, 0, 1, 0.45);
+  --container: 1440px;
+}
+[data-mode="dark"] {
+  --color-paper: oklch(16% 0.022 272); --color-paper-2: oklch(19.5% 0.026 272); --color-paper-3: oklch(24% 0.032 272);
+  --color-ink: oklch(95% 0.01 272); --color-ink-2: oklch(86% 0.018 272); --color-muted: oklch(74% 0.025 272);
+  --color-rule: oklch(30% 0.03 272); --color-rule-2: oklch(44% 0.04 272);
+  --color-accent: oklch(74% 0.125 266); --color-accent-hover: oklch(82% 0.09 266); --color-accent-2: oklch(38% 0.1 270); --color-accent-ink: oklch(17% 0.04 270); --color-focus: oklch(76% 0.13 266);
+  --color-well: oklch(22% 0.035 272); --color-well-ink: oklch(93% 0.015 270); --color-well-muted: oklch(76% 0.03 270); --color-well-rule: oklch(44% 0.06 270);
+  --color-frame-line: oklch(95% 0.01 272 / 0.08); --color-scrim: oklch(8% 0.02 272 / 0.8);
+  --shadow-card: 0 0 0 1px oklch(34% 0.035 272);
+  --weight-body: 350;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { color-scheme: light; scrollbar-color: var(--color-rule-2) var(--color-paper); scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
+html[data-mode="dark"] { color-scheme: dark; }
+body {
+  margin: 0; background: var(--color-paper); color: var(--color-ink);
+  font: var(--weight-body) var(--text-base)/1.65 var(--font-body); font-synthesis: none;
+  -webkit-font-smoothing: antialiased; word-break: keep-all;
+}
+::selection { background: var(--color-accent-2); color: var(--color-ink); }
+h1, h2, h3, p, ol, dl, dd { margin: 0; }
+h1, h2 {
+  font-weight: var(--weight-display);
+  letter-spacing: var(--tracking-display); line-height: 1.15; text-wrap: balance;
+  overflow-wrap: break-word; min-width: 0;
+}
+h1 { font-size: clamp(2.5rem, 4.6vw, 4.25rem); max-width: 20ch; }
+h2 { font-size: var(--text-display-s); max-width: 20ch; }
+h3 { font-weight: var(--weight-strong); font-size: var(--text-lg); line-height: 1.25; }
+p { text-wrap: pretty; max-width: 58ch; }
+a { color: inherit; text-decoration-color: var(--color-rule-2); text-underline-offset: 0.2em; }
+a:hover { text-decoration-color: var(--color-accent); }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+img, video { display: block; max-width: 100%; }
+
+.wrap { width: min(var(--container), 100% - 2 * var(--space-lg)); margin-inline: auto; }
+.muted { color: var(--color-muted); }
+
+/* Controls */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs);
+  min-height: 48px; padding: 0 var(--space-lg); border: var(--rule-hair) solid transparent;
+  border-radius: var(--radius-pill); background: none; color: var(--color-ink);
+  font: var(--weight-strong) var(--text-base)/1 var(--font-body); text-decoration: none; cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+}
+.btn--primary { background: var(--color-accent); color: var(--color-accent-ink); }
+.btn--primary:hover { background: var(--color-accent-hover); }
+.btn--secondary { border-color: var(--color-rule-2); }
+.btn--secondary:hover { background: var(--color-paper-2); border-color: var(--color-muted); }
+.btn:active { transform: translateY(1px); transition-duration: var(--dur-micro); }
+.btn:disabled, .mode-toggle:disabled { opacity: 0.55; cursor: not-allowed; }
+
+/* Nav */
+.nav { position: sticky; top: 0; z-index: 300; background: var(--color-paper); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 80px; gap: var(--space-lg); }
+.wordmark { flex-shrink: 0; border-radius: var(--radius-inner); }
+.wordmark img { width: auto; height: 60px; }
+.nav ul { display: flex; gap: var(--space-xl); list-style: none; margin: 0; padding: 0; font-weight: var(--weight-strong); }
+.nav ul a { text-decoration: none; color: var(--color-ink-2); white-space: nowrap; transition: color var(--dur-short) var(--ease-out); }
+.nav ul a:hover { color: var(--color-accent); }
+
+.nav ul a[aria-current="page"] { color: var(--color-accent); }
+
+/* Views: one category at a time; with scripting off they all show */
+html[data-view="home"] .view:not(#home), html[data-view="video"] .view:not(#video), html[data-view="signature"] .view:not(#signature), html[data-view="poster"] .view:not(#poster) { display: none; }
+.view h1:focus { outline: none; }
+.page-head { padding-block: var(--space-3xl) var(--space-2xl); }
+.page-head .wrap { display: grid; gap: var(--space-md); }
+.page-head p { color: var(--color-ink-2); font-size: var(--text-lg); line-height: 1.5; }
+
+/* Sliders: the event banners, and the videos of one sub-category */
+.hero { padding-block: var(--space-lg) var(--space-2xl); }
+.slider { position: relative; margin: 0; }
+.slides {
+  display: flex; list-style: none; margin: 0; padding: 0; overflow-x: auto; scroll-snap-type: x mandatory;
+  scrollbar-width: none; border-radius: var(--radius-card); background: var(--color-well);
+}
+.slides::-webkit-scrollbar { display: none; }
+.slides > li { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; position: relative; aspect-ratio: 5 / 2; }
+.slides > li[hidden] { display: none; }
+.slides img { width: 100%; height: 100%; object-fit: cover; }
+.slides a { display: block; height: 100%; }
+.slider-bar { position: absolute; left: var(--space-lg); bottom: var(--space-lg); display: flex; align-items: center; gap: var(--space-xs); }
+.slider-bar[hidden] { display: none; }
+.slider-bar button {
+  width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  background: var(--color-paper); color: var(--color-ink); box-shadow: var(--shadow-card);
+  transition: background-color var(--dur-short) var(--ease-out);
+}
+.slider-bar button:hover { background: var(--color-accent-2); }
+.slider-bar button:active { transform: translateY(1px); }
+.slider-bar button:disabled { opacity: 0.55; cursor: not-allowed; }
+.slider-bar svg { width: 20px; height: 20px; }
+.slider-bar .go-mark, .slider-bar.is-paused .stop-mark { display: none; }
+.slider-bar.is-paused .go-mark { display: block; }
+.slider-count { padding: var(--space-xs) var(--space-md); border-radius: var(--radius-pill); background: var(--color-paper); color: var(--color-ink); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+/* One category a row */
+.row-head { display: flex; align-items: end; justify-content: space-between; gap: var(--space-lg); margin-bottom: var(--space-xl); }
+.row-head p { margin-top: var(--space-sm); color: var(--color-ink-2); }
+.row-links { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+.reader { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.slides--video { background: var(--color-screen); }
+.slides--video > li { aspect-ratio: 16 / 9; max-height: max(320px, calc(100svh - 300px)); background: var(--color-screen); color: var(--color-screen-ink); }
+.slides--video .slot { border-color: var(--color-screen-rule); color: var(--color-screen-muted); }
+.slides--video .slot strong { color: var(--color-screen-ink); }
+.slides--video video { width: 100%; height: 100%; object-fit: contain; }
+.slider-bar--under { position: static; margin-top: var(--space-md); }
+.slider-bar--under button { background: var(--color-paper-3); }
+.slider-bar--under .slider-count { background: none; }
+.slider-name { font-weight: var(--weight-strong); min-width: 0; }
+.row-links button[aria-pressed="true"] { border-color: var(--color-accent); color: var(--color-accent); background: var(--color-paper-3); }
+
+/* Galleries that open in place */
+.tiles { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl); }
+.tiles--poster { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-lg); }
+.tiles--poster .frame { aspect-ratio: 3 / 4; }
+.tiles li[hidden] { display: none; }
+.more { display: flex; justify-content: center; margin-top: var(--space-xl); }
+.more[hidden] { display: none; }
+a.frame { display: block; text-decoration: none; }
+
+/* Sub-categories */
+.tabs { display: flex; flex-wrap: wrap; gap: var(--space-xs); list-style: none; margin: 0; padding: 0; }
+.tabs a[aria-current="page"] { border-color: var(--color-accent); color: var(--color-accent); background: var(--color-paper-3); }
+.index li[hidden] { display: none; }
+
+.settle { animation: settle var(--dur-long) var(--ease-out) both; }
+@keyframes settle { from { opacity: 0.6; } }
+
+/* Frames: soft corners, duotone poster, a slot when empty */
+.frame { position: relative; aspect-ratio: 16 / 9; background: var(--color-well); color: var(--color-well-ink); border-radius: var(--radius-card); box-shadow: var(--shadow-card); overflow: hidden; }
+.frame::after { content: ""; position: absolute; inset: 0; z-index: 2; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--color-frame-line); pointer-events: none; }
+.frame video, .frame img { width: 100%; height: 100%; object-fit: cover; }
+.duo { position: absolute; inset: 0; background: var(--color-screen-light); }
+.duo img { filter: grayscale(1) contrast(1.15); mix-blend-mode: multiply; }
+.duo::before { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--color-screen); mix-blend-mode: lighten; }
+.slot {
+  position: absolute; inset: var(--space-md); display: grid; place-content: center; gap: var(--space-2xs);
+  border: var(--rule-hair) dashed var(--color-well-rule); border-radius: var(--radius-inner); text-align: center; padding: var(--space-lg);
+  color: var(--color-well-muted); font-size: var(--text-sm);
+}
+.slot strong { color: var(--color-well-ink); font-weight: var(--weight-strong); font-size: var(--text-base); }
+.frame--video { background: var(--color-screen); color: var(--color-screen-ink); }
+.frame--video .slot { border-color: var(--color-screen-rule); color: var(--color-screen-muted); }
+.frame--video .slot strong { color: var(--color-screen-ink); }
+.slot svg { width: 48px; height: 48px; margin: 0 auto var(--space-xs); }
+figcaption { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); }
+
+/* Work index */
+[hidden] { display: none !important; }
+.section { padding-block: var(--space-3xl); }
+.section-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-xl); margin-bottom: var(--space-2xl); align-items: end; }
+.section-head h2 { grid-column: 1 / 8; }
+.section-head p { grid-column: 8 / 13; color: var(--color-muted); }
+
+.index { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-xl); align-items: start; }
+.index ol { grid-column: 1 / 7; list-style: none; padding: 0; border-top: var(--rule-hair) solid var(--color-rule); counter-reset: work; }
+.index li { border-bottom: var(--rule-hair) solid var(--color-rule); counter-increment: work; }
+.work {
+  display: grid; grid-template-columns: 3rem minmax(0, 1fr) auto; align-items: baseline; gap: var(--space-md);
+  padding: var(--space-lg) var(--space-md); border-radius: var(--radius-inner); text-decoration: none; color: var(--color-muted);
+  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+}
+.work::before { content: counter(work, decimal-leading-zero); font-variant-numeric: tabular-nums; }
+.work[aria-current="true"]::before { color: var(--color-accent); }
+.work .t { font-weight: var(--weight-strong); letter-spacing: -0.015em; font-size: var(--text-xl); line-height: 1.2; color: var(--color-ink-2); min-width: 0; overflow-wrap: break-word; }
+.work .k { font-size: var(--text-sm); white-space: nowrap; }
+.work:hover, .work[aria-current="true"] { background: var(--color-paper-2); color: var(--color-ink); }
+.work:hover .t, .work[aria-current="true"] .t { color: var(--color-ink); }
+.viewer { grid-column: 7 / 13; position: sticky; top: calc(80px + var(--space-xl)); margin: 0; }
+.viewer .frame { aspect-ratio: 4 / 3; }
+.viewer-meta { display: flex; justify-content: space-between; gap: var(--space-md); margin-top: var(--space-md); align-items: start; }
+.viewer-meta p { color: var(--color-muted); font-size: var(--text-sm); }
+
+.band { background: var(--color-paper-2); color: var(--color-ink); }
+.soon { color: var(--color-muted); font-size: var(--text-lg); }
+.gap { height: var(--space-3xl); }
+
+/* Posters: the work in its own colour, 3:4 */
+.gallery { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl); max-width: 56rem; }
+.poster { display: grid; gap: var(--space-md); text-decoration: none; border-radius: var(--radius-card); }
+.gallery .frame { aspect-ratio: 3 / 4; }
+.gallery--wide { max-width: none; }
+.gallery--wide .frame { aspect-ratio: 16 / 9; }
+.poster h2 { font-size: var(--text-xl); font-weight: var(--weight-strong); letter-spacing: -0.015em; line-height: 1.25; }
+.poster p { color: var(--color-muted); }
+.poster:hover h2 { color: var(--color-accent); }
+
+/* Brief: what can be ordered, and what to send */
+.brief .wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-xl); align-items: start; }
+.brief-jobs { grid-column: 1 / 8; } .brief-send { grid-column: 8 / 13; }
+.brief h2 { margin-bottom: var(--space-xl); }
+.brief dl > div { padding-block: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule-2); display: grid; gap: var(--space-2xs); }
+.brief dt { font-weight: var(--weight-strong); font-size: var(--text-lg); line-height: 1.3; }
+.brief dd { color: var(--color-ink-2); }
+.brief-send { padding: var(--space-xl); border-radius: var(--radius-card); background: var(--color-paper); }
+.brief-send h3 { margin-bottom: var(--space-md); }
+.brief-send ul { margin: 0 0 var(--space-lg); padding-left: var(--space-lg); color: var(--color-ink-2); }
+.brief-send li { padding-block: var(--space-2xs); }
+.brief-send p { color: var(--color-muted); }
+
+/* Process */
+.steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); counter-reset: step; }
+.steps li { counter-increment: step; padding: 0 var(--space-lg); border-left: var(--rule-hair) solid var(--color-rule); display: grid; gap: var(--space-sm); align-content: start; }
+.steps li:first-child { padding-left: 0; border-left: 0; }
+.steps li:last-child { padding-right: 0; }
+.steps li::before { content: counter(step); font-weight: var(--weight-display); font-size: var(--text-display-s); line-height: 0.9; font-variant-numeric: tabular-nums; color: var(--color-ink); }
+.steps p { color: var(--color-muted); font-size: var(--text-sm); }
+
+footer { border-top: var(--rule-hair) solid var(--color-rule); padding-block: var(--space-2xl); font-size: var(--text-sm); color: var(--color-muted); }
+footer .wrap { display: flex; justify-content: space-between; gap: var(--space-md); flex-wrap: wrap; }
+
+/* Player dialog */
+dialog.player { width: min(1100px, 100% - 2 * var(--space-lg)); max-width: none; padding: 0; border: 0; border-radius: var(--radius-card); overflow: hidden; background: var(--color-paper); color: var(--color-ink); box-shadow: var(--shadow-card); }
+dialog.player::backdrop { background: var(--color-scrim); }
+dialog.player[open] { animation: settle var(--dur-long) var(--ease-out); }
+.player-stage { position: relative; aspect-ratio: 16 / 9; background: var(--color-screen); color: var(--color-screen-light); }
+.player-stage:has(.slot) { background: var(--color-well); color: var(--color-well-ink); }
+.player-stage.is-image { aspect-ratio: auto; height: 76vh; }
+.player-stage img { width: 100%; height: 100%; object-fit: contain; }
+.player-stage.is-vertical { aspect-ratio: 9 / 16; max-height: 78vh; margin-inline: auto; }
+.player-stage iframe, .player-stage video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.player-bar { display: flex; justify-content: space-between; align-items: center; gap: var(--space-md); padding: var(--space-md) var(--space-lg); }
+.player-bar p { color: var(--color-muted); font-size: var(--text-sm); }
+
+/* Corner dock: mode switch and the one contact */
+.dock { position: fixed; right: var(--space-lg); bottom: var(--space-lg); z-index: 500; display: flex; align-items: center; gap: var(--space-sm); }
+.mode-toggle, .kakao-link { border: 0; border-radius: 50%; cursor: pointer; place-items: center; box-shadow: var(--shadow-card); }
+.mode-toggle {
+  width: 48px; height: 48px; display: none; background: var(--color-paper-3); color: var(--color-ink);
+  transition: background-color var(--dur-short) var(--ease-out);
+}
+[data-mode] .mode-toggle { display: grid; }
+.mode-toggle:hover { background: var(--color-accent-2); }
+.mode-toggle:active, .kakao-link:active { transform: translateY(1px); }
+.mode-toggle svg { width: 22px; height: 22px; }
+.mode-toggle .sun, [data-mode="dark"] .mode-toggle .moon { display: none; }
+[data-mode="dark"] .mode-toggle .sun { display: block; }
+.kakao-link {
+  width: 60px; height: 60px; display: grid; background: var(--color-kakao); color: var(--color-kakao-ink);
+  transition: background-color var(--dur-short) var(--ease-out);
+}
+.kakao-link:hover { background: var(--color-kakao-2); }
+.kakao-link svg { width: 28px; height: 28px; }
+
+@media (max-width: 60rem) {
+  .nav ul { gap: var(--space-lg); }
+  .section-head, .index, .brief .wrap { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
+  .section-head h2, .section-head p, .index ol, .viewer,
+  .brief-jobs, .brief-send { grid-column: 1 / -1; }
+  .viewer { display: none; }
+  .page-head { padding-block: var(--space-2xl) var(--space-xl); }
+  .tiles--poster { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-xl); }
+  .steps li:nth-child(3) { padding-left: 0; border-left: 0; }
+  .section { padding-block: var(--space-2xl); }
+}
+@media (max-width: 30rem) {
+  .nav .wrap { gap: var(--space-sm); }
+  .nav ul { gap: var(--space-sm); font-size: var(--text-sm); }
+  .wordmark img { height: 48px; }
+  .row-head { flex-direction: column; align-items: start; gap: var(--space-md); }
+  .tiles { gap: var(--space-md); }
+  .slides--video > li { max-height: none; }
+  .tiles .slot { inset: var(--space-xs); padding: var(--space-2xs); }
+  .tiles .slot svg { width: 28px; height: 28px; }
+  .tiles .slot span { display: none; }
+  .slider-bar { position: static; margin-top: var(--space-sm); }
+  .slider-bar button { background: var(--color-paper-3); }
+  .slider-count { background: none; }
+  .slides .slot { inset: var(--space-xs); padding: var(--space-xs); }
+  .slides .slot svg { display: none; }
+  .gallery { grid-template-columns: minmax(0, 1fr); }
+  .brief-send { padding: var(--space-lg); }
+  .work { grid-template-columns: 2rem minmax(0, 1fr); }
+  .work .k { grid-column: 2; }
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .steps li { padding-left: 0; border-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: 0s !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="wordmark" href="#home" aria-label="큰손 팩토리, 처음으로"><img src="data:image/webp;base64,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" alt="" width="184" height="150"></a>
+    <ul>
+      <li><a href="#video">영상</a></li>
+      <li><a href="#signature">시그니처 배너</a></li>
+      <li><a href="#poster">포스터</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <div class="view" id="home">
+    <section class="hero">
+      <div class="wrap">
+        <h1 class="reader" tabindex="-1">큰손 팩토리, 영상과 시그니처 배너와 포스터</h1>
+        <!-- 자료/이벤트배너 폴더에 넣은 이미지가 자동으로 나옵니다 -->
+        <section class="slider" id="slider" aria-roledescription="carousel" aria-label="이벤트 배너">
+          <ul class="slides" tabindex="0" aria-label="배너 목록">
+            <li><div class="slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-4-4L6 21"/></svg><strong>이벤트 배너 1</strong><span>자료/이벤트배너 폴더, 2000x800</span></div></li>
+            <li><div class="slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-4-4L6 21"/></svg><strong>이벤트 배너 2</strong><span>자료/이벤트배너 폴더, 2000x800</span></div></li>
+            <li><div class="slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-4-4L6 21"/></svg><strong>이벤트 배너 3</strong><span>자료/이벤트배너 폴더, 2000x800</span></div></li>
+          </ul>
+          <div class="slider-bar" hidden>
+            <button type="button" data-step="-1" aria-label="이전 배너"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <button type="button" data-step="1" aria-label="다음 배너"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+            <button type="button" data-pause aria-label="자동 넘김 멈추기"><svg class="stop-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg><svg class="go-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>
+            <span class="slider-count" aria-live="off"></span>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="section band">
+      <div class="wrap">
+        <div class="row-head">
+          <div><h2>영상</h2><p>무대를 채우는 백월과 방송에 쓰는 VIP로고.</p></div>
+          <div class="row-links" role="group" aria-label="영상 종류">
+            <button type="button" class="btn btn--secondary" data-reel="backwall" aria-pressed="true">백월 영상</button>
+            <button type="button" class="btn btn--secondary" data-reel="viplogo" aria-pressed="false">VIP로고 영상</button>
+          </div>
+        </div>
+        <!-- 자료/백월영상, 자료/VIP로고영상 폴더에 넣은 영상이 자동으로 나옵니다 -->
+        <div class="slider" id="reels" role="region" aria-roledescription="carousel" aria-label="백월 영상">
+          <ul class="slides slides--video" tabindex="0" aria-label="영상 목록">
+            <li><div class="slot"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.1v13.8a1 1 0 0 0 1.5.9l11-6.9a1 1 0 0 0 0-1.7l-11-6.9A1 1 0 0 0 8 5.1z"/></svg><strong>백월 영상 1</strong><span>자료/백월영상 폴더</span></div></li>
+          </ul>
+          <div class="slider-bar slider-bar--under" hidden>
+            <button type="button" data-step="-1" aria-label="이전 영상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <button type="button" data-step="1" aria-label="다음 영상"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+            <span class="slider-count"></span>
+            <span class="slider-name" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="row-head"><div><h2>시그니처 배너</h2><p>엑셀방송에서 쓰는 시그니처 배너.</p></div></div>
+        <!-- 자료/시그니처배너 폴더. 처음 4개 뒤는 더보기로 펼쳐집니다 -->
+        <ul class="tiles" id="tiles-signature" data-tiles="signature">
+          <li><div class="frame"><div class="slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-4-4L6 21"/></svg><strong>배너 자리</strong><span>자료/시그니처배너 폴더</span></div></div></li>
+          <li><div class="frame"><div class="slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-4-4L6 21"/></svg><strong>배너 자리</strong><span>자료/시그니처배너 폴더</span></div></div></li>
+          <li><div class="frame"><div class="slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-4-4L6 21"/></svg><strong>배너 자리</strong><span>자료/시그니처배너 폴더</span></div></div></li>
+          <li><div class="frame"><div class="slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-4-4L6 21"/></svg><strong>배너 자리</strong><span>자료/시그니처배너 폴더</span></div></div></li>
+        </ul>
+        <div class="more"><button type="button" class="btn btn--secondary" data-more="tiles-signature" aria-expanded="false">더보기</button></div>
+      </div>
+    </section>
+
+    <section class="section band">
+      <div class="wrap">
+        <div class="row-head"><div><h2>포스터</h2><p>이벤트 홍보 포스터와 브랜드 포스터.</p></div></div>
+        <!-- 자료/포스터 폴더. 처음 4개 뒤는 더보기로 펼쳐집니다 -->
+        <ul class="tiles tiles--poster" id="tiles-poster" data-tiles="poster">
+          <li><div class="frame"><div class="slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-4-4L6 21"/></svg><strong>포스터 자리</strong><span>자료/포스터 폴더</span></div></div></li>
+          <li><div class="frame"><div class="slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-4-4L6 21"/></svg><strong>포스터 자리</strong><span>자료/포스터 폴더</span></div></div></li>
+          <li><div class="frame"><div class="slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-4-4L6 21"/></svg><strong>포스터 자리</strong><span>자료/포스터 폴더</span></div></div></li>
+          <li><div class="frame"><div class="slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-4-4L6 21"/></svg><strong>포스터 자리</strong><span>자료/포스터 폴더</span></div></div></li>
+        </ul>
+        <div class="more"><button type="button" class="btn btn--secondary" data-more="tiles-poster" aria-expanded="false">더보기</button></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head"><h2>의뢰는 이렇게 흘러갑니다</h2></div>
+        <ol class="steps">
+          <li><h3>레퍼런스 보내기</h3><p>원하는 느낌의 이미지나 영상을 보내주세요.</p></li>
+          <li><h3>콘셉트와 견적</h3><p>크기나 길이, 일정에 맞춰 범위와 비용을 정합니다.</p></li>
+          <li><h3>시안과 수정</h3><p>대표 장면을 먼저 보여드리고 방향을 맞춥니다.</p></li>
+          <li><h3>최종 납품</h3><p>쓰실 곳에 맞는 해상도와 포맷으로 드립니다.</p></li>
+        </ol>
+      </div>
+    </section>
+  </div>
+
+  <!--
+    영상 넣는 법: 항목의 data-src 이름대로 videos/ 에 mp4를, data-poster 이름대로 images/ 에 4:3 썸네일을 넣으면 자동으로 나옵니다.
+    유튜브나 비메오는 data-type을 youtube | vimeo 로, data-src를 영상 ID로 바꿉니다. 9:16 세로 영상은 data-vertical을 붙입니다.
+    세부 카테고리는 data-sub에 backwall(백월 영상) 또는 viplogo(VIP로고 영상)를 적습니다.
+  -->
+  <div class="view" id="video">
+    <section class="page-head"><div class="wrap">
+      <h1 tabindex="-1">영상</h1>
+      <p>제목을 누르면 영상이 재생됩니다.</p>
+      <ul class="tabs" aria-label="영상 세부 카테고리">
+        <li><a class="btn btn--secondary" href="#video">전체</a></li>
+        <li><a class="btn btn--secondary" href="#backwall">백월 영상</a></li>
+        <li><a class="btn btn--secondary" href="#viplogo">VIP로고 영상</a></li>
+      </ul>
+    </div></section>
+    <section><div class="wrap">
+      <div class="index">
+        <ol>
+          <li><a class="work" href="videos/league-air.mp4" data-type="mp4" data-src="videos/league-air.mp4" data-poster="images/league-air.jpg" data-desc="럭셔리 항공 VVIP 브랜드 필름, 18컷 시네마틱"><span class="t">THE LEAGUE AIR</span><span class="k">브랜드 필름</span></a></li>
+          <li><a class="work" href="videos/cyberpunk-chase.mp4" data-type="mp4" data-src="videos/cyberpunk-chase.mp4" data-poster="images/cyberpunk-chase.jpg" data-desc="시네마틱 카 체이스, Seedance와 Kling으로 컷을 나눠 생성"><span class="t">Cyberpunk Chase</span><span class="k">브랜드 필름</span></a></li>
+          <li><a class="work" href="videos/hennessy.mp4" data-type="mp4" data-src="videos/hennessy.mp4" data-poster="images/hennessy.jpg" data-desc="포스터와 루핑 영상 세트"><span class="t">Hennessy VSOP</span><span class="k">AI 비주얼</span></a></li>
+          <li><a class="work" href="videos/sandisk.mp4" data-type="mp4" data-src="videos/sandisk.mp4" data-poster="images/sandisk.jpg" data-desc="USB 드래곤 아머 프로덕트 영상"><span class="t">SanDisk Dragon Armor</span><span class="k">프로덕트</span></a></li>
+          <li><a class="work" href="videos/noriter.mp4" data-type="mp4" data-src="videos/noriter.mp4" data-poster="images/noriter.jpg" data-sub="backwall" data-vertical data-desc="나이트클럽 포스터를 고정 카메라 루핑 영상으로"><span class="t">NORITER</span><span class="k">백월 영상</span></a></li>
+          <li><a class="work" href="videos/vip-board.mp4" data-type="mp4" data-src="videos/vip-board.mp4" data-poster="images/vip-board.jpg" data-sub="viplogo" data-desc="엑셀방송용 전광판과 고액 시그 영상"><span class="t">VIP 전광판</span><span class="k">VIP로고 영상</span></a></li>
+        </ol>
+        <figure class="viewer" aria-live="polite">
+          <div class="frame frame--video"><div class="slot"><strong>썸네일 자리</strong><span>작업마다 4:3 이미지 한 장</span></div></div>
+          <div class="viewer-meta"><p>럭셔리 항공 VVIP 브랜드 필름, 18컷 시네마틱</p><button type="button" class="btn btn--secondary" data-play>재생</button></div>
+        </figure>
+      </div>
+    </div></section>
+    <div class="gap"></div>
+    <section class="section band brief">
+      <div class="wrap">
+        <div class="brief-jobs">
+          <h2>맡길 수 있는 영상</h2>
+          <dl>
+            <div><dt>백월 영상</dt><dd>클럽과 DJ 이벤트의 LED 무대 뒤를 채우는 영상.</dd></div>
+            <div><dt>VIP로고 영상</dt><dd>엑셀방송용 전광판과 VIP 로고 이펙트.</dd></div>
+            <div><dt>브랜드 필름</dt><dd>스토리보드, 캐릭터 레퍼런스, 컷별 생성과 편집까지 한 흐름으로.</dd></div>
+            <div><dt>AI 비주얼</dt><dd>포스터 한 장을 고정 카메라 루핑 영상으로 이어서 만듭니다.</dd></div>
+          </dl>
+        </div>
+        <div class="brief-send">
+          <h3>의뢰할 때 보내주세요</h3>
+          <ul>
+            <li>원하는 느낌의 레퍼런스</li>
+            <li>영상 길이와 비율</li>
+            <li>방송용이면 플랫폼과 들어갈 이름</li>
+            <li>필요한 날짜</li>
+          </ul>
+          <p>준비되면 오른쪽 아래 노란 버튼으로 보내주세요.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 자료/시그니처배너 폴더 -->
+  <div class="view" id="signature">
+    <section class="page-head"><div class="wrap">
+      <h1 tabindex="-1">시그니처 배너</h1>
+      <p>배너를 누르면 크게 볼 수 있습니다.</p>
+    </div></section>
+    <section><div class="wrap">
+        <ul class="gallery gallery--wide" data-gallery="signature">
+          <li><div class="frame"><div class="slot"><strong>배너 자리</strong><span>자료/시그니처배너 폴더</span></div></div></li>
+          <li><div class="frame"><div class="slot"><strong>배너 자리</strong><span>자료/시그니처배너 폴더</span></div></div></li>
+          <li><div class="frame"><div class="slot"><strong>배너 자리</strong><span>자료/시그니처배너 폴더</span></div></div></li>
+          <li><div class="frame"><div class="slot"><strong>배너 자리</strong><span>자료/시그니처배너 폴더</span></div></div></li>
+        </ul>
+    </div></section>
+    <div class="gap"></div>
+    <section class="section band brief">
+      <div class="wrap">
+        <div class="brief-jobs">
+          <h2>맡길 수 있는 배너</h2>
+          <dl>
+            <div><dt>시그니처 배너</dt><dd>엑셀방송에서 쓰는 시그니처 배너.</dd></div>
+            <div><dt>시그 영상</dt><dd>팬더TV, 아프리카TV, 유튜브 엑셀방송용 시그 영상.</dd></div>
+          </dl>
+        </div>
+        <div class="brief-send">
+          <h3>의뢰할 때 보내주세요</h3>
+          <ul>
+            <li>방송 플랫폼과 배너 크기</li>
+            <li>들어갈 이름이나 로고</li>
+            <li>원하는 느낌의 레퍼런스</li>
+            <li>필요한 날짜</li>
+          </ul>
+          <p>준비되면 오른쪽 아래 노란 버튼으로 보내주세요.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 자료/포스터 폴더 -->
+  <div class="view" id="poster">
+    <section class="page-head"><div class="wrap">
+      <h1 tabindex="-1">포스터</h1>
+      <p>포스터를 누르면 크게 볼 수 있습니다.</p>
+    </div></section>
+    <section><div class="wrap">
+        <ul class="gallery" data-gallery="poster">
+          <li><div class="frame"><div class="slot"><strong>포스터 자리</strong><span>자료/포스터 폴더</span></div></div></li>
+          <li><div class="frame"><div class="slot"><strong>포스터 자리</strong><span>자료/포스터 폴더</span></div></div></li>
+        </ul>
+    </div></section>
+    <div class="gap"></div>
+    <section class="section band brief">
+      <div class="wrap">
+        <div class="brief-jobs">
+          <h2>맡길 수 있는 포스터</h2>
+          <dl>
+            <div><dt>이벤트 홍보 포스터</dt><dd>클럽과 DJ 이벤트를 알리는 홍보 포스터.</dd></div>
+            <div><dt>브랜드 포스터</dt><dd>브랜드와 제품을 보여주는 비주얼 한 장.</dd></div>
+            <div><dt>움직이는 포스터</dt><dd>완성된 포스터를 고정 카메라 루핑 영상으로 이어서 만듭니다.</dd></div>
+          </dl>
+        </div>
+        <div class="brief-send">
+          <h3>의뢰할 때 보내주세요</h3>
+          <ul>
+            <li>이름, 날짜, 장소 같은 들어갈 문구</li>
+            <li>로고와 사진</li>
+            <li>크기와 쓰일 곳(인쇄, SNS, LED)</li>
+            <li>원하는 느낌의 레퍼런스</li>
+            <li>필요한 날짜</li>
+          </ul>
+          <p>준비되면 오른쪽 아래 노란 버튼으로 보내주세요.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 민국</span>
+    <a href="https://instagram.com/vanax_vnx" target="_blank" rel="noopener">인스타그램</a>
+  </div>
+</footer>
+
+<dialog class="player" id="player" aria-labelledby="playerTitle">
+  <div class="player-stage" id="playerStage"></div>
+  <div class="player-bar">
+    <div><h3 id="playerTitle"></h3><p id="playerDesc"></p></div>
+    <button type="button" class="btn btn--secondary" id="playerClose">닫기</button>
+  </div>
+</dialog>
+
+<div class="dock">
+  <button type="button" class="mode-toggle" id="modeToggle" aria-label="다크 모드로 바꾸기">
+    <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+  <a class="kakao-link" href="https://pf.kakao.com/_gYeFX/chat" target="_blank" rel="noopener" aria-label="카카오톡 채널 큰손 팩토리에 문의하기">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.85 1.86 5.35 4.66 6.77-.15.53-.97 3.4-1 3.62 0 0-.02.17.09.23.11.07.24.02.24.02.32-.04 3.66-2.4 4.24-2.81.58.08 1.17.12 1.77.12 5.52 0 10-3.58 10-8S17.52 3 12 3z"/></svg>
+  </a>
+</div>
+
+<script src="media.js"></script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const player = document.getElementById('player');
+  const stage = document.getElementById('playerStage');
+  const nameOf = (w) => w.dataset.title || w.querySelector('.t, h2').textContent;
+  const slot = (title, note) => {
+    const d = document.createElement('div'); d.className = 'slot';
+    const a = document.createElement('strong'); a.textContent = title;
+    const c = document.createElement('span'); c.textContent = note;
+    d.append(a, c); return d;
+  };
+
+  // 파일이 있으면 이미지를, 없으면 자리 표시를 보여준다
+  const tryImage = (src) => new Promise((ok) => {
+    const img = new Image();
+    img.onload = () => ok(img); img.onerror = () => ok(null);
+    img.alt = ''; img.src = src;
+  });
+  const loadImage = async (src) => {
+    if (!src) return null;
+    if (/^https?:/.test(src)) return tryImage(src);
+    const exact = await tryImage(src);
+    if (exact || src.startsWith('%')) return exact;
+    const base = src.replace(/\.\w+$/, '');
+    for (const ext of ['jpg', 'png', 'webp', 'gif']) { const img = await tryImage(base + '.' + ext); if (img) return img; }
+    return null;
+  };
+
+  // 자료 폴더 목록(media.js)은 tools/build-media.mjs가 만든다
+  const MEDIA = window.MEDIA || {};
+  const sets = {
+    banner: { folder: '자료/이벤트배너', label: '이벤트 배너' },
+    backwall: { folder: '자료/백월영상', label: '백월 영상' },
+    viplogo: { folder: '자료/VIP로고영상', label: 'VIP로고 영상' },
+    signature: { folder: '자료/시그니처배너', label: '시그니처 배너' },
+    poster: { folder: '자료/포스터', label: '포스터' },
+  };
+  const find = (key) => MEDIA[key] || [];
+  // 인터넷에 올라간 사이트에서는 빈 자리 표시를 방문자에게 보여주지 않는다
+  const live = /^https?:$/.test(location.protocol) && !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  const soon = () => { const p = document.createElement('p'); p.className = 'soon'; p.textContent = '준비 중입니다.'; return p; };
+
+  // 카테고리 전환
+  const titles = { home: document.title, video: '영상 | 큰손 팩토리', signature: '시그니처 배너 | 큰손 팩토리', poster: '포스터 | 큰손 팩토리' };
+  const subs = { video: 'all', broadcast: 'all', backwall: 'backwall', viplogo: 'viplogo' }; // 영상의 세부 카테고리
+  let setSub = () => {};
+  function go(route, focus) {
+    const view = route in subs ? 'video' : titles[route] ? route : 'home';
+    const changed = root.dataset.view !== view;
+    root.dataset.view = view;
+    document.title = titles[view];
+    const mark = (a, on) => { if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); };
+    document.querySelectorAll('.nav ul a').forEach((a) => mark(a, a.getAttribute('href') === '#' + view));
+    if (view === 'video') {
+      const here = route === 'broadcast' ? 'video' : route;
+      document.querySelectorAll('.tabs a').forEach((a) => mark(a, a.getAttribute('href') === '#' + here));
+      setSub(subs[route]);
+    }
+    if (changed || !focus) window.scrollTo({ top: 0, behavior: 'instant' });
+    if (changed && focus) document.querySelector('#' + view + ' h1').focus({ preventScroll: true });
+  }
+  document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    const route = a.getAttribute('href').slice(1);
+    try { history.pushState(null, '', '#' + route); } catch {}
+    go(route, true);
+  }));
+  const fromHash = () => go(location.hash.slice(1) || 'home');
+  window.addEventListener('popstate', fromHash);
+
+  // 재생 창
+  function open(w) {
+    const { type, src } = w.dataset;
+    const empty = (t, n) => { if (player.open) { stage.classList.remove('is-image', 'is-vertical'); stage.replaceChildren(slot(t, n)); } };
+    stage.classList.toggle('is-vertical', w.hasAttribute('data-vertical'));
+    stage.classList.toggle('is-image', type === 'image');
+    stage.replaceChildren();
+    document.getElementById('playerTitle').textContent = nameOf(w);
+    document.getElementById('playerDesc').textContent = w.dataset.desc || '';
+    player.showModal();
+    if (type === 'image') {
+      loadImage(src).then((img) => { if (!player.open) return; if (img) { img.alt = nameOf(w); stage.append(img); } else empty('포스터 자리', src); });
+    } else if (type === 'youtube' || type === 'vimeo') {
+      const fr = document.createElement('iframe');
+      fr.src = type === 'youtube' ? 'https://www.youtube-nocookie.com/embed/' + src + '?autoplay=1&rel=0' : 'https://player.vimeo.com/video/' + src + '?autoplay=1';
+      fr.title = nameOf(w); fr.allow = 'autoplay; fullscreen; picture-in-picture'; fr.allowFullscreen = true;
+      stage.append(fr);
+    } else {
+      const v = document.createElement('video');
+      v.controls = v.autoplay = v.playsInline = true;
+      v.onerror = () => empty('영상 자리', src);
+      v.src = src; stage.append(v);
+    }
+  }
+  document.getElementById('playerClose').addEventListener('click', () => player.close());
+  player.addEventListener('click', (e) => { if (e.target === player) player.close(); });
+  player.addEventListener('close', () => stage.replaceChildren());
+
+  // 작업 목록
+  document.querySelectorAll('.index').forEach((box) => {
+    const list = box.querySelector('ol');
+    if (live) box.querySelectorAll('.work').forEach((w) => {
+      if (w.dataset.type === 'mp4' && !(MEDIA.files || []).includes(w.dataset.src)) w.parentElement.remove();
+    });
+    const works = [...box.querySelectorAll('.work')];
+    const none = soon(); none.hidden = true; box.before(none);
+    const frame = box.querySelector('.frame');
+    const desc = box.querySelector('.viewer-meta p');
+    let current = works[0];
+    const show = async (w) => {
+      if (!w) return;
+      current = w;
+      works.forEach((x) => x.setAttribute('aria-current', String(x === w)));
+      desc.textContent = w.dataset.desc || '';
+      const auto = w.dataset.type === 'youtube' ? 'https://i.ytimg.com/vi/' + w.dataset.src + '/hqdefault.jpg' : '';
+      const img = await loadImage(w.dataset.poster) || await loadImage(auto);
+      if (current !== w) return;
+      if (!img && (w.dataset.ready || live)) { // 썸네일이 없으면 영상의 첫 장면을 보여준다
+        const v = document.createElement('video');
+        v.muted = v.playsInline = true; v.preload = 'metadata'; v.src = w.dataset.src + '#t=0.1';
+        return frame.replaceChildren(v);
+      }
+      if (!img) return frame.replaceChildren(slot('썸네일 자리', w.dataset.poster || nameOf(w)));
+      const duo = document.createElement('div'); duo.className = 'duo'; duo.append(img);
+      frame.replaceChildren(duo);
+    };
+    const wire = (w) => {
+      if (w.dataset.type === 'youtube') w.href = 'https://youtu.be/' + w.dataset.src;
+      if (w.dataset.type === 'vimeo') w.href = 'https://vimeo.com/' + w.dataset.src;
+      w.addEventListener('mouseenter', () => show(w));
+      w.addEventListener('focus', () => show(w));
+      w.addEventListener('click', (e) => { e.preventDefault(); show(w); open(w); });
+    };
+    works.forEach(wire);
+    let sub = 'all';
+    ['backwall', 'viplogo'].forEach((key) => {
+      find(key).forEach((x) => {
+        const li = document.createElement('li'), w = document.createElement('a');
+        w.className = 'work'; w.href = x.src;
+        Object.assign(w.dataset, { type: 'mp4', src: x.src, poster: x.poster || '', sub: key, desc: x.desc || '', ready: '1' });
+        const t = document.createElement('span'); t.className = 't'; t.textContent = x.title;
+        const k = document.createElement('span'); k.className = 'k'; k.textContent = sets[key].label;
+        w.append(t, k); li.append(w); list.append(li);
+        works.push(w); wire(w);
+      });
+    });
+    box.querySelector('[data-play]').addEventListener('click', () => { if (current) open(current); });
+    setSub = (next) => {
+      sub = next;
+      works.forEach((w) => { w.parentElement.hidden = sub !== 'all' && w.dataset.sub !== sub; });
+      const first = works.find((w) => !w.parentElement.hidden);
+      box.hidden = !first; none.hidden = !!first;
+      if (first && first !== current || !frame.dataset.ready) { frame.dataset.ready = '1'; show(first || works[0]); }
+    };
+  });
+  fromHash();
+
+  // 펼쳐 보는 갤러리
+  const tile = (x, card) => {
+    const li = document.createElement('li'), a = document.createElement('a');
+    if (x.empty) {
+      const d = document.createElement('div'); d.className = 'frame'; d.append(slot(x.title, x.src));
+      li.append(d); return li;
+    }
+    a.href = x.src;
+    Object.assign(a.dataset, { type: 'image', src: x.src, title: x.title, desc: x.desc || '' });
+    let frame = a;
+    if (card) {
+      a.className = 'poster';
+      frame = document.createElement('div');
+      const text = document.createElement('div'), h = document.createElement('h2'), p = document.createElement('p');
+      h.textContent = x.title; p.textContent = x.desc || '';
+      text.append(h, p); a.append(frame, text);
+    } else a.setAttribute('aria-label', x.title + ' 크게 보기');
+    frame.className = 'frame';
+    const img = new Image(); img.alt = ''; img.loading = 'lazy'; img.src = x.src; frame.append(img);
+    li.append(a);
+    return li;
+  };
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-type="image"]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault(); open(a);
+  });
+  const FIRST = 4;
+  document.querySelectorAll('[data-tiles]').forEach((ul) => {
+    const set = sets[ul.dataset.tiles];
+    const button = document.querySelector('[data-more="' + ul.id + '"]');
+    const items = find(ul.dataset.tiles);
+    if (!items.length && live) { ul.closest('section').hidden = true; return; }
+    if (items.length) ul.replaceChildren(...items.map((x) => tile(x)));
+    else { // 자료가 없을 때는 자리 표시 4칸을 더 펼쳐 보여준다
+      for (let n = 0; n < 4; n++) ul.append(tile({ src: set.folder + ' 폴더', title: set.label + ' 자리', empty: true }));
+    }
+    const rest = [...ul.children].slice(FIRST);
+    button.parentElement.hidden = !rest.length;
+    const set_ = (on) => {
+      rest.forEach((li) => { li.hidden = !on; });
+      button.textContent = on ? '접기' : '더보기';
+      button.setAttribute('aria-expanded', String(on));
+    };
+    set_(false);
+    button.addEventListener('click', () => {
+      const on = button.getAttribute('aria-expanded') !== 'true';
+      set_(on);
+      const link = rest[0].querySelector('a');
+      if (on && link) link.focus({ preventScroll: true });
+      if (!on) ul.scrollIntoView({ block: 'start', behavior: 'instant' });
+    });
+  });
+  document.querySelectorAll('[data-gallery]').forEach((ul) => {
+    const items = find(ul.dataset.gallery);
+    if (!items.length && live) return ul.replaceWith(soon());
+    if (items.length) ul.replaceChildren(...items.map((x) => tile(x, true)));
+  });
+
+  // 슬라이드 공통
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const makeSlider = (el, onMove) => {
+    const track = el.querySelector('.slides'), bar = el.querySelector('.slider-bar'), count = el.querySelector('.slider-count');
+    let slides = [...track.children], last = -1;
+    const at = () => Math.min(slides.length - 1, track.clientWidth ? Math.round(track.scrollLeft / track.clientWidth) : 0);
+    const to = (i) => track.scrollTo({ left: ((i + slides.length) % slides.length) * track.clientWidth, behavior: reduced ? 'instant' : 'smooth' });
+    const label = () => {
+      const i = at();
+      count.textContent = (i + 1) + ' / ' + slides.length;
+      if (i !== last) { last = i; if (onMove) onMove(slides[i], slides); }
+    };
+    track.addEventListener('scroll', label, { passive: true });
+    bar.querySelectorAll('[data-step]').forEach((b) => b.addEventListener('click', () => to(at() + Number(b.dataset.step))));
+    return {
+      at, to, track,
+      get size() { return slides.length; },
+      use(next) { slides = next; last = -1; track.scrollTo({ left: 0, behavior: 'instant' }); bar.hidden = slides.length < 2; label(); },
+    };
+  };
+
+  // 이벤트 배너
+  (async () => {
+    const el = document.getElementById('slider');
+    const banner = makeSlider(el);
+    const bar = el.querySelector('.slider-bar'), pause = el.querySelector('[data-pause]');
+    const items = find('banner');
+    if (!items.length && live) { el.hidden = true; return; }
+    if (items.length) banner.track.replaceChildren(...items.map((x) => {
+      const li = document.createElement('li'), img = new Image();
+      img.alt = x.title; img.src = x.src;
+      if (x.link) {
+        const a = document.createElement('a');
+        a.href = x.link; a.target = '_blank'; a.rel = 'noopener'; a.append(img); li.append(a);
+      } else li.append(img);
+      return li;
+    }));
+    banner.use([...banner.track.children]);
+    if (banner.size < 2) return;
+    let paused = reduced, held = false;
+    const paint = () => {
+      bar.classList.toggle('is-paused', paused);
+      pause.setAttribute('aria-label', paused ? '자동 넘김 시작하기' : '자동 넘김 멈추기');
+    };
+    pause.addEventListener('click', () => { paused = !paused; paint(); });
+    el.addEventListener('mouseenter', () => { held = true; });
+    el.addEventListener('mouseleave', () => { held = false; });
+    el.addEventListener('focusin', () => { held = true; });
+    el.addEventListener('focusout', () => { held = false; });
+    setInterval(() => { if (!paused && !held && !document.hidden && banner.track.offsetParent) banner.to(banner.at() + 1); }, 5000);
+    paint();
+  })();
+
+  // 영상 넘겨 보기: 이 페이지 안에서 백월과 VIP로고를 바꿔 본다
+  (() => {
+    const el = document.getElementById('reels');
+    const name = el.querySelector('.slider-name');
+    const icon = el.querySelector('.slot svg').cloneNode(true);
+    const buttons = [...document.querySelectorAll('[data-reel]')];
+    let touched = false;
+    const reel = makeSlider(el, (li, slides) => {
+      name.textContent = li.dataset.title || '';
+      slides.forEach((x) => { const v = x.querySelector('video'); if (v && x !== li) v.pause(); });
+      const v = li.querySelector('video');
+      if (v && touched && !reduced) { v.muted = true; v.play().catch(() => {}); }
+    });
+    el.addEventListener('pointerdown', () => { touched = true; });
+    el.addEventListener('keydown', () => { touched = true; });
+    const pick = (key) => {
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.reel === key)));
+      el.setAttribute('aria-label', sets[key].label);
+      const items = find(key);
+      const list = items.length ? items : [1, 2, 3].map((n) => ({ src: sets[key].folder + ' 폴더', title: sets[key].label + ' ' + n, empty: true }));
+      const slides = list.map((x) => {
+        const li = document.createElement('li');
+        li.dataset.title = x.title;
+        if (x.empty) { const d = slot(x.title, x.src); d.prepend(icon.cloneNode(true)); li.append(d); } else {
+          const v = document.createElement('video');
+          v.controls = v.playsInline = v.loop = true; v.preload = 'metadata'; if (x.poster) v.poster = x.poster; v.src = x.src;
+          v.setAttribute('aria-label', x.title);
+          li.append(v);
+        }
+        return li;
+      });
+      reel.track.replaceChildren(...slides);
+      reel.use(slides);
+    };
+    buttons.forEach((b) => b.addEventListener('click', () => { touched = true; pick(b.dataset.reel); }));
+    // 홈을 떠나면 재생을 멈춘다
+    new MutationObserver(() => { if (root.dataset.view !== 'home') el.querySelectorAll('video').forEach((v) => v.pause()); }).observe(root, { attributeFilter: ['data-view'] });
+    const ready = buttons.filter((b) => !live || find(b.dataset.reel).length);
+    if (!ready.length) { el.closest('section').hidden = true; return; }
+    buttons.forEach((b) => { b.hidden = !ready.includes(b); });
+    pick(ready[0].dataset.reel);
+  })();
+
+  // 다크 모드
+  const modeToggle = document.getElementById('modeToggle');
+  const setMode = (mode) => {
+    root.dataset.mode = mode;
+    modeToggle.setAttribute('aria-label', mode === 'dark' ? '라이트 모드로 바꾸기' : '다크 모드로 바꾸기');
+  };
+  setMode(root.dataset.mode);
+  modeToggle.addEventListener('click', () => {
+    const next = root.dataset.mode === 'dark' ? 'light' : 'dark';
+    setMode(next);
+    try { localStorage.setItem('mode', next); } catch {}
+  });
+})();
+</script>
+</body>
+</html>

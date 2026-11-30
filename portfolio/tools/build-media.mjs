@@ -1,0 +1,89 @@
+// 자료 폴더를 읽어 홈페이지가 쓰는 목록(media.js)을 만든다.
+//   node tools/build-media.mjs           한 번 만들기
+//   node tools/build-media.mjs --watch   켜 두는 동안 폴더가 바뀔 때마다 다시 만들기
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const IMAGE = new Set(['.jpg', '.jpeg', '.png', '.webp', '.gif', '.avif']);
+const VIDEO = new Set(['.mp4', '.webm']);
+const FOLDERS = {
+  banner: { dir: '이벤트배너', kind: IMAGE },
+  backwall: { dir: '백월영상', kind: VIDEO },
+  viplogo: { dir: 'VIP로고영상', kind: VIDEO },
+  signature: { dir: '시그니처배너', kind: IMAGE },
+  poster: { dir: '포스터', kind: IMAGE },
+};
+const MB = 1024 * 1024;
+const order = (a, b) => a.localeCompare(b, 'ko', { numeric: true, sensitivity: 'base' });
+const url = (...parts) => parts.map(encodeURIComponent).join('/');
+const ext = (name) => path.extname(name).toLowerCase();
+const stem = (name) => name.slice(0, name.length - path.extname(name).length);
+// "01_노리터" 처럼 순서를 정하려고 붙인 앞 번호는 제목에서 뺀다
+const title = (name) => stem(name).replace(/^\d+\s*[_.\-]\s*/, '').replace(/_/g, ' ').trim() || stem(name);
+
+function list(dir) {
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir, { withFileTypes: true }).filter((e) => e.isFile() && !/^[.~]/.test(e.name)).map((e) => e.name).sort(order);
+}
+
+function build() {
+  const media = {}, notes = [];
+  for (const [key, { dir, kind }] of Object.entries(FOLDERS)) {
+    const full = path.join(ROOT, '자료', dir);
+    fs.mkdirSync(full, { recursive: true });
+    const names = list(full);
+    media[key] = [];
+    for (const name of names) {
+      const e = ext(name);
+      if (!kind.has(e)) {
+        // 영상과 이름이 같은 이미지는 썸네일, 같은 이름의 txt는 설명이나 주소
+        const partner = names.some((n) => n !== name && kind.has(ext(n)) && stem(n) === stem(name));
+        if (!(partner && (e === '.txt' || IMAGE.has(e)))) notes.push(`건너뜀: ${dir}/${name} (${kind === VIDEO ? 'mp4, webm' : 'jpg, png, webp, gif, avif'}만 됩니다)`);
+        continue;
+      }
+      const item = { src: url('자료', dir, name), title: title(name) };
+      const text = names.find((n) => ext(n) === '.txt' && stem(n) === stem(name));
+      if (text) {
+        const value = fs.readFileSync(path.join(full, text), 'utf8').replace(/^﻿/, '').trim().slice(0, 300);
+        if (key !== 'banner') item.desc = value;
+        else if (/^https?:\/\/\S+$/i.test(value)) item.link = value;
+        else notes.push(`주소 아님: ${dir}/${text} (https:// 로 시작하는 주소 한 줄만 적어주세요)`);
+      }
+      if (kind === VIDEO) {
+        const thumb = names.find((n) => IMAGE.has(ext(n)) && stem(n) === stem(name));
+        if (thumb) item.poster = url('자료', dir, thumb);
+      }
+      const size = fs.statSync(path.join(full, name)).size;
+      if (size > 100 * MB) notes.push(`너무 큼: ${dir}/${name} (${Math.round(size / MB)}MB, GitHub은 100MB까지)`);
+      else if (size > 25 * MB) notes.push(`큰 파일: ${dir}/${name} (${Math.round(size / MB)}MB, 방문자에게 느릴 수 있고 GitHub 웹 화면으로는 올릴 수 없습니다)`);
+      media[key].push(item);
+    }
+  }
+  media.files = list(path.join(ROOT, 'videos')).filter((n) => VIDEO.has(ext(n))).map((n) => url('videos', n));
+  const out = '// 자동으로 만들어지는 파일입니다. 고치지 마세요. (tools/build-media.mjs)\nwindow.MEDIA = ' + JSON.stringify(media, null, 1) + ';\n';
+  const file = path.join(ROOT, 'media.js');
+  const changed = !fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== out;
+  if (changed) fs.writeFileSync(file, out);
+  return { media, notes, changed };
+}
+
+function report({ media, notes }) {
+  console.log(Object.entries(FOLDERS).map(([k, v]) => `${v.dir} ${media[k].length}개`).join(', '));
+  notes.forEach((n) => console.log('  ' + n));
+}
+
+report(build());
+if (process.argv.includes('--watch')) {
+  console.log('\n자료 폴더를 지켜보는 중입니다. 파일을 넣고 홈페이지를 새로고침하세요. 이 창을 닫으면 멈춥니다.');
+  let timer;
+  const again = () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      try { const r = build(); if (r.changed) { console.log('\n' + new Date().toLocaleTimeString('ko-KR') + ' 반영했습니다.'); report(r); } }
+      catch (e) { console.log('잠시 뒤 다시 시도합니다: ' + e.message); again(); }
+    }, 700);
+  };
+  for (const dir of ['자료', 'videos']) fs.watch(path.join(ROOT, dir), { recursive: true }, again);
+}
