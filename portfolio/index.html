@@ -15,7 +15,7 @@ catch { document.documentElement.dataset.mode = 'light'; }
 document.documentElement.dataset.view = { '#video': 'video', '#backwall': 'video', '#viplogo': 'video', '#broadcast': 'video', '#signature': 'signature', '#poster': 'poster' }[location.hash] || 'home';
 </script>
 <style>
-/* Hallmark · v2.0.0 · genre: modern-minimal · theme: custom (white ground by request) · modes: light+dark · surface: absolute · shape: four views in one file (home, video, signature, poster), the home view opens on a moving wall of the work itself · hero: Banner, an event slider, its heading read by screen readers only, by request · nav: logo left, three category links · footer: one line with Instagram · signature: dark 16:9 screens for video, light sheets for print, told apart by shape · job: hire */
+/* Hallmark · v2.0.0 · genre: modern-minimal · theme: custom (white ground by request) · modes: light+dark · surface: absolute · shape: four views in one file (home, video, signature, poster), the home view opens on two moving walls of the work itself, VIP logos then back walls · hero: Banner, an event slider, its heading read by screen readers only, by request · nav: logo left, three category links · footer: one line with Instagram · signature: dark 16:9 screens for video, light sheets for print, told apart by shape · job: hire */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: R, the slider stays because the owner asked for an event space; it pauses, and empty slides vanish once a banner lands */
 /* Hallmark · waive 79 · Banner hero, a 5:2 event slider ending at y 662, the video band opens at 726 · the owner removed the headline and button under the slider, and the next section already shows above the fold */
 /* Hallmark · waive 59 · the tinted process band ends and the footer opens on a hairline, 65px to its text · the only gap measured is the whole view against the footer, and the change of paper already separates those sections */
@@ -160,16 +160,17 @@ html[data-view="home"] .view:not(#home), html[data-view="video"] .view:not(#vide
 .slider-name { font-weight: var(--weight-strong); min-width: 0; }
 .row-links button[aria-pressed="true"] { border-color: var(--color-accent); color: var(--color-accent); background: var(--color-paper-3); }
 
-/* The wall: every work moving at once, rows justified by each piece's own ratio */
-.wall-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); flex-wrap: wrap; margin-bottom: var(--space-lg); }
+/* The walls: one per category, every cell the same 16:9 */
+.wall-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); flex-wrap: wrap; margin-bottom: var(--space-md); }
+.wall-head h3 { font-size: var(--text-xl); letter-spacing: -0.015em; }
+.wall-group + .wall-group { margin-top: var(--space-2xl); }
 .chips { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
 .chips button[aria-pressed="true"], .chips button[aria-pressed="true"]:hover { border-color: var(--color-accent); color: var(--color-accent); background: var(--color-paper); }
-.wall { --row: 200px; list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-sm); }
-.wall::after { content: ""; flex: 2 1 0; }
-.wall li { flex: var(--ratio, 1.7778) 1 calc(var(--row) * var(--ratio, 1.7778)); height: var(--row); min-width: 0; max-width: 100%; }
+.wall { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-sm); }
 .wall li[hidden] { display: none; }
-.wall .frame { width: 100%; height: 100%; aspect-ratio: auto; border-radius: var(--radius-inner); box-shadow: none; }
+.wall .frame { border-radius: var(--radius-inner); box-shadow: none; }
 .wall .frame img, .wall .frame video { object-fit: cover; }
+.wall-group .more { margin-top: var(--space-lg); }
 .moving img, .moving video { position: absolute; inset: 0; }
 .moving video { opacity: 0; transition: opacity var(--dur-long) var(--ease-out); }
 .moving video.is-on { opacity: 1; }
@@ -341,7 +342,7 @@ dialog.player[open] { animation: settle var(--dur-long) var(--ease-out); }
   .viewer { display: none; }
   .page-head { padding-block: var(--space-2xl) var(--space-xl); }
   .tiles--poster { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .wall { --row: 168px; }
+  .wall { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-xl); }
   .steps li:nth-child(3) { padding-left: 0; border-left: 0; }
   .section { padding-block: var(--space-2xl); }
@@ -351,7 +352,7 @@ dialog.player[open] { animation: settle var(--dur-long) var(--ease-out); }
   .nav ul { gap: var(--space-sm); font-size: var(--text-sm); }
   .wordmark img { height: 48px; }
   .row-head { flex-direction: column; align-items: start; gap: var(--space-md); }
-  .wall { --row: 116px; gap: var(--space-xs); }
+  .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xs); }
   .thumbs li { flex-basis: 132px; }
   .tiles { gap: var(--space-md); }
   .slides--video > li { max-height: none; }
@@ -413,13 +414,20 @@ dialog.player[open] { animation: settle var(--dur-long) var(--ease-out); }
 
     <section class="section band" id="wallSection" hidden>
       <div class="wrap">
-        <div class="row-head"><div><h2>작업 한눈에 보기<span class="count" data-count="all"></span></h2><p>누르면 크게 재생됩니다.</p></div></div>
-        <div class="wall-bar">
-          <div class="chips" role="group" aria-label="팀별 보기"></div>
+        <div class="row-head">
+          <div><h2>작업 한눈에 보기<span class="count" data-count="viplogo backwall"></span></h2><p>누르면 크게 재생됩니다.</p></div>
           <button type="button" class="btn btn--secondary" id="moveToggle">움직임 멈추기</button>
         </div>
-        <ul class="wall" id="wall"></ul>
-        <div class="more"><button type="button" class="btn btn--secondary" id="wallMore" aria-expanded="false">더보기</button></div>
+        <div class="wall-group" data-wall="viplogo">
+          <div class="wall-head"><h3>VIP로고 영상<span class="count" data-count="viplogo"></span></h3><div class="chips" role="group" aria-label="VIP로고 팀별 보기"></div></div>
+          <ul class="wall"></ul>
+          <div class="more"><button type="button" class="btn btn--secondary" aria-expanded="false">더보기</button></div>
+        </div>
+        <div class="wall-group" data-wall="backwall">
+          <div class="wall-head"><h3>백월 영상<span class="count" data-count="backwall"></span></h3><div class="chips" role="group" aria-label="백월 팀별 보기"></div></div>
+          <ul class="wall"></ul>
+          <div class="more"><button type="button" class="btn btn--secondary" aria-expanded="false">더보기</button></div>
+        </div>
       </div>
     </section>
 
@@ -888,25 +896,20 @@ dialog.player[open] { animation: settle var(--dur-long) var(--ease-out); }
     e.preventDefault(); open(a);
   });
 
-  // 작업 벽: 백월, VIP로고, 포스터, 배너를 섞어서 보여준다
-  (() => {
-    const section = document.getElementById('wallSection'), wall = document.getElementById('wall'), more = document.getElementById('wallMore');
-    const chips = section.querySelector('.chips');
-    const queues = ['viplogo', 'poster', 'backwall', 'signature'].map((k) => find(k).filter((x) => x.poster || !x.video).map((x) => ({ ...x, kind: k })));
-    const mixed = [];
-    while (queues.some((q) => q.length)) queues.forEach((q) => { if (q.length) mixed.push(q.shift()); });
-    if (mixed.length < 6) return;
-    section.hidden = false;
-    const limit = matchMedia('(max-width: 30rem)').matches ? 16 : 23;
-    const cells = mixed.map((x) => {
+  // 작업 벽: VIP로고와 백월을 따로 보여준다. 자료가 없는 묶음은 숨긴다
+  document.querySelectorAll('.wall-group').forEach((group) => {
+    const wall = group.querySelector('.wall'), chips = group.querySelector('.chips'), more = group.querySelector('.more button');
+    const items = find(group.dataset.wall).filter((x) => x.poster);
+    group.hidden = !items.length;
+    if (!items.length) return;
+    document.getElementById('wallSection').hidden = false;
+    const limit = matchMedia('(max-width: 30rem)').matches ? 8 : 12;
+    const cells = items.map((x) => {
       const li = document.createElement('li'), a = document.createElement('a');
       a.href = x.src; a.className = 'frame frame--filled';
-      a.setAttribute('aria-label', nameTag(x) + (x.video ? ' 재생하기' : ' 크게 보기'));
-      Object.assign(a.dataset, { tile: '', type: x.video ? 'mp4' : 'image', src: x.src, title: x.title, desc: x.desc || x.by || '' });
-      li.style.setProperty('--ratio', x.kind === 'poster' ? 0.5625 : 1.7778);
-      const img = movingFrame(a, { ...x, poster: x.poster || x.src });
-      img.addEventListener('load', () => { if (img.naturalHeight) li.style.setProperty('--ratio', (img.naturalWidth / img.naturalHeight).toFixed(4)); });
-      a.dataset.cap = nameTag(x);
+      a.setAttribute('aria-label', nameTag(x) + ' 재생하기');
+      Object.assign(a.dataset, { tile: '', type: 'mp4', src: x.src, title: x.title, desc: x.desc || x.by || '', cap: nameTag(x) });
+      movingFrame(a, x);
       li.append(a); wall.append(li);
       return { li, team: x.team || '' };
     });
@@ -931,9 +934,9 @@ dialog.player[open] { animation: settle var(--dur-long) var(--ease-out); }
       });
       chips.append(b);
     });
-    more.addEventListener('click', () => { open = !open; draw(); if (!open) section.scrollIntoView({ block: 'start', behavior: 'instant' }); });
+    more.addEventListener('click', () => { open = !open; draw(); if (!open) group.scrollIntoView({ block: 'start', behavior: 'instant' }); });
     draw();
-  })();
+  });
 
   document.querySelectorAll('[data-tiles]').forEach((ul) => {
     const set = sets[ul.dataset.tiles], FIRST = Number(ul.dataset.first) || 4;
