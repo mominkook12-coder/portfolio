@@ -32,6 +32,8 @@
 - 홈의 `#wallSection`(작업 한눈에 보기): VIP로고 영상과 백월 영상 두 묶음(`.wall-group`)을 따로 보여준다(사용자 요청, 섞지 않고 포스터는 넣지 않는다). 칸은 모두 16:9, 묶음마다 팀별 버튼과 더보기(12개 초과, 휴대폰 8개 초과). 움직임 멈추기는 하나다. 작업 수는 실제 개수다.
 - 홈 영상 줄에는 썸네일 줄(`.thumbs`)이 있고, 첫 장면은 대표 장면이다.
 
+- 링크 미리보기: `<head>`의 og 태그와 `images/share.jpg`(1200x630), 아이콘은 `images/icon.png`. 제목이나 이미지를 바꾸면 카카오 공유 디버거에서 캐시를 지워야 바로 보인다.
+
 ## 작업 규칙
 1. 디자인을 바꾸기 전에 Hallmark 스킬이 설치돼 있으면 불러서 따른다. 설치돼 있지 않으면 아래 설치 명령을 사용자에게 안내한다.
    - 설치: `npx skills add https://github.com/nutlope/hallmark --skill hallmark`
@@ -56,6 +58,6 @@
 ## 배포 (GitHub Pages)
 1. 저장소는 이 폴더의 부모 폴더(`portfolio`)이고 공개 저장소 `mominkook12-coder/portfolio`에 연결돼 있다. 이 폴더는 저장소 안의 `portfolio/`다.
 2. 저장소 Settings → Pages → Source를 GitHub Actions로 고른다.
-3. push할 때마다 자동 배포된다. 주소는 `https://mominkook12-coder.github.io/portfolio/`.
-4. 도메인은 Settings → Pages → Custom domain에 먼저 넣고 DNS를 설정한다. Actions 배포라 CNAME 파일은 필요 없다.
+3. push할 때마다 자동 배포된다. 주소는 `https://keunsonfactory.kr/`(옛 주소 `https://mominkook12-coder.github.io/portfolio/`는 자동으로 넘어온다).
+4. 도메인 `keunsonfactory.kr`은 가비아에서 관리한다(2027-12-01 만료). DNS는 A 4개(185.199.108~111.153)와 www CNAME(`mominkook12-coder.github.io.`). 소유 확인용 TXT(`_github-pages-challenge-mominkook12-coder`)는 지우지 않는다. GitHub Pages Custom domain과 Enforce HTTPS를 켰다. Actions 배포라 CNAME 파일은 필요 없다.
 - 파일 하나 100MB, 사이트 전체 1GB, 월 전송량 100GB(소프트 제한)를 넘지 않게 한다. GitHub 웹 화면 업로드는 파일당 25MB까지다.
