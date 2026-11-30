@@ -160,7 +160,11 @@ html[data-view="home"] .view:not(#home), html[data-view="video"] .view:not(#vide
 /* Galleries that open in place */
 .tiles { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl); }
 .tiles--poster { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-lg); }
-.tiles--poster .frame { aspect-ratio: 3 / 4; }
+.tiles--poster .frame { aspect-ratio: 9 / 16; }
+.tiles .frame img, .tiles .frame video, .gallery .frame img, .gallery .frame video { object-fit: contain; }
+.frame--filled { background: var(--color-screen); }
+.play-mark { position: absolute; left: var(--space-sm); bottom: var(--space-sm); z-index: 3; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--color-paper); color: var(--color-ink); }
+.play-mark svg { width: 20px; height: 20px; }
 .tiles li[hidden] { display: none; }
 .more { display: flex; justify-content: center; margin-top: var(--space-xl); }
 .more[hidden] { display: none; }
@@ -226,7 +230,7 @@ figcaption { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(
 /* Posters: the work in its own colour, 3:4 */
 .gallery { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl); max-width: 56rem; }
 .poster { display: grid; gap: var(--space-md); text-decoration: none; border-radius: var(--radius-card); }
-.gallery .frame { aspect-ratio: 3 / 4; }
+.gallery .frame { aspect-ratio: 9 / 16; }
 .gallery--wide { max-width: none; }
 .gallery--wide .frame { aspect-ratio: 16 / 9; }
 .poster h2 { font-size: var(--text-xl); font-weight: var(--weight-strong); letter-spacing: -0.015em; line-height: 1.25; }
@@ -599,7 +603,7 @@ dialog.player[open] { animation: settle var(--dur-long) var(--ease-out); }
   const slot = (title, note) => {
     const d = document.createElement('div'); d.className = 'slot';
     const a = document.createElement('strong'); a.textContent = title;
-    const c = document.createElement('span'); c.textContent = note;
+    const c = document.createElement('span'); c.textContent = live ? '준비 중입니다.' : note;
     d.append(a, c); return d;
   };
 
@@ -629,9 +633,11 @@ dialog.player[open] { animation: settle var(--dur-long) var(--ease-out); }
     poster: { folder: '자료/포스터', label: '포스터' },
   };
   const find = (key) => MEDIA[key] || [];
-  // 인터넷에 올라간 사이트에서는 빈 자리 표시를 방문자에게 보여주지 않는다
+  // 인터넷에 올라간 사이트에서는 빈 자리에 폴더 이름 대신 준비 중이라고 보여준다
   const live = /^https?:$/.test(location.protocol) && !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
   const soon = () => { const p = document.createElement('p'); p.className = 'soon'; p.textContent = '준비 중입니다.'; return p; };
+
+  if (live) document.querySelectorAll('.slot span').forEach((x) => { x.textContent = '준비 중입니다.'; });
 
   // 카테고리 전환
   const titles = { home: document.title, video: '영상 | 큰손 팩토리', signature: '시그니처 배너 | 큰손 팩토리', poster: '포스터 | 큰손 팩토리' };
@@ -683,6 +689,7 @@ dialog.player[open] { animation: settle var(--dur-long) var(--ease-out); }
       const v = document.createElement('video');
       v.controls = v.autoplay = v.playsInline = true;
       v.onerror = () => empty('영상 자리', src);
+      v.onloadedmetadata = () => stage.classList.toggle('is-vertical', v.videoHeight > v.videoWidth);
       v.src = src; stage.append(v);
     }
   }
@@ -750,6 +757,13 @@ dialog.player[open] { animation: settle var(--dur-long) var(--ease-out); }
   fromHash();
 
   // 펼쳐 보는 갤러리
+  const playIcon = document.querySelector('#reels .slot svg').cloneNode(true);
+  // 영상 칸은 화면에 보일 때만 한 장면을 불러온다
+  const stills = new IntersectionObserver((seen) => seen.forEach((e) => {
+    if (!e.isIntersecting) return;
+    stills.unobserve(e.target);
+    e.target.preload = 'metadata'; e.target.src = e.target.dataset.still;
+  }), { rootMargin: '200px' });
   const tile = (x, card) => {
     const li = document.createElement('li'), a = document.createElement('a');
     if (x.empty) {
@@ -757,7 +771,7 @@ dialog.player[open] { animation: settle var(--dur-long) var(--ease-out); }
       li.append(d); return li;
     }
     a.href = x.src;
-    Object.assign(a.dataset, { type: 'image', src: x.src, title: x.title, desc: x.desc || '' });
+    Object.assign(a.dataset, { tile: '', type: x.video ? 'mp4' : 'image', src: x.src, title: x.title, desc: x.desc || '' });
     let frame = a;
     if (card) {
       a.className = 'poster';
@@ -765,14 +779,21 @@ dialog.player[open] { animation: settle var(--dur-long) var(--ease-out); }
       const text = document.createElement('div'), h = document.createElement('h2'), p = document.createElement('p');
       h.textContent = x.title; p.textContent = x.desc || '';
       text.append(h, p); a.append(frame, text);
-    } else a.setAttribute('aria-label', x.title + ' 크게 보기');
-    frame.className = 'frame';
-    const img = new Image(); img.alt = ''; img.loading = 'lazy'; img.src = x.src; frame.append(img);
+    } else a.setAttribute('aria-label', x.title + (x.video ? ' 재생하기' : ' 크게 보기'));
+    frame.className = 'frame frame--filled';
+    if (x.video) {
+      const v = document.createElement('video');
+      v.muted = v.playsInline = true; v.preload = 'none'; v.tabIndex = -1;
+      if (x.poster) v.poster = x.poster; else { v.dataset.still = x.src + '#t=3'; stills.observe(v); }
+      const mark = document.createElement('span');
+      mark.className = 'play-mark'; mark.append(playIcon.cloneNode(true));
+      frame.append(v, mark);
+    } else { const img = new Image(); img.alt = ''; img.loading = 'lazy'; img.src = x.src; frame.append(img); }
     li.append(a);
     return li;
   };
   document.addEventListener('click', (e) => {
-    const a = e.target.closest('[data-type="image"]');
+    const a = e.target.closest('[data-tile]');
     if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault(); open(a);
   });
@@ -781,9 +802,8 @@ dialog.player[open] { animation: settle var(--dur-long) var(--ease-out); }
     const set = sets[ul.dataset.tiles];
     const button = document.querySelector('[data-more="' + ul.id + '"]');
     const items = find(ul.dataset.tiles);
-    if (!items.length && live) { ul.closest('section').hidden = true; return; }
     if (items.length) ul.replaceChildren(...items.map((x) => tile(x)));
-    else { // 자료가 없을 때는 자리 표시 4칸을 더 펼쳐 보여준다
+    else if (!live) { // 내 컴퓨터에서 자료가 없을 때는 자리 표시 4칸을 더 펼쳐 보여준다
       for (let n = 0; n < 4; n++) ul.append(tile({ src: set.folder + ' 폴더', title: set.label + ' 자리', empty: true }));
     }
     const rest = [...ul.children].slice(FIRST);
@@ -804,7 +824,6 @@ dialog.player[open] { animation: settle var(--dur-long) var(--ease-out); }
   });
   document.querySelectorAll('[data-gallery]').forEach((ul) => {
     const items = find(ul.dataset.gallery);
-    if (!items.length && live) return ul.replaceWith(soon());
     if (items.length) ul.replaceChildren(...items.map((x) => tile(x, true)));
   });
 
@@ -835,7 +854,6 @@ dialog.player[open] { animation: settle var(--dur-long) var(--ease-out); }
     const banner = makeSlider(el);
     const bar = el.querySelector('.slider-bar'), pause = el.querySelector('[data-pause]');
     const items = find('banner');
-    if (!items.length && live) { el.hidden = true; return; }
     if (items.length) banner.track.replaceChildren(...items.map((x) => {
       const li = document.createElement('li'), img = new Image();
       img.alt = x.title; img.src = x.src;
@@ -880,7 +898,7 @@ dialog.player[open] { animation: settle var(--dur-long) var(--ease-out); }
       buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.reel === key)));
       el.setAttribute('aria-label', sets[key].label);
       const items = find(key);
-      const list = items.length ? items : [1, 2, 3].map((n) => ({ src: sets[key].folder + ' 폴더', title: sets[key].label + ' ' + n, empty: true }));
+      const list = items.length ? items : (live ? [1] : [1, 2, 3]).map((n) => ({ src: sets[key].folder + ' 폴더', title: live ? sets[key].label : sets[key].label + ' ' + n, empty: true }));
       const slides = list.map((x) => {
         const li = document.createElement('li');
         li.dataset.title = x.title;
@@ -898,10 +916,7 @@ dialog.player[open] { animation: settle var(--dur-long) var(--ease-out); }
     buttons.forEach((b) => b.addEventListener('click', () => { touched = true; pick(b.dataset.reel); }));
     // 홈을 떠나면 재생을 멈춘다
     new MutationObserver(() => { if (root.dataset.view !== 'home') el.querySelectorAll('video').forEach((v) => v.pause()); }).observe(root, { attributeFilter: ['data-view'] });
-    const ready = buttons.filter((b) => !live || find(b.dataset.reel).length);
-    if (!ready.length) { el.closest('section').hidden = true; return; }
-    buttons.forEach((b) => { b.hidden = !ready.includes(b); });
-    pick(ready[0].dataset.reel);
+    pick('backwall');
   })();
 
   // 다크 모드

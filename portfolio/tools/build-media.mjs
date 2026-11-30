@@ -8,12 +8,13 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const IMAGE = new Set(['.jpg', '.jpeg', '.png', '.webp', '.gif', '.avif']);
 const VIDEO = new Set(['.mp4', '.webm']);
+const MEDIA = new Set([...IMAGE, ...VIDEO]);
 const FOLDERS = {
-  banner: { dir: '이벤트배너', kind: IMAGE },
-  backwall: { dir: '백월영상', kind: VIDEO },
-  viplogo: { dir: 'VIP로고영상', kind: VIDEO },
-  signature: { dir: '시그니처배너', kind: IMAGE },
-  poster: { dir: '포스터', kind: IMAGE },
+  banner: { dir: '이벤트배너', kind: IMAGE, label: '이벤트 배너' },
+  backwall: { dir: '백월영상', kind: VIDEO, label: '백월 영상' },
+  viplogo: { dir: 'VIP로고영상', kind: VIDEO, label: 'VIP로고 영상' },
+  signature: { dir: '시그니처배너', kind: MEDIA, label: '시그니처 배너' },
+  poster: { dir: '포스터', kind: MEDIA, label: '포스터' },
 };
 const MB = 1024 * 1024;
 const order = (a, b) => a.localeCompare(b, 'ko', { numeric: true, sensitivity: 'base' });
@@ -21,7 +22,8 @@ const url = (...parts) => parts.map(encodeURIComponent).join('/');
 const ext = (name) => path.extname(name).toLowerCase();
 const stem = (name) => name.slice(0, name.length - path.extname(name).length);
 // "01_노리터" 처럼 순서를 정하려고 붙인 앞 번호는 제목에서 뺀다
-const title = (name) => stem(name).replace(/^\d+\s*[_.\-]\s*/, '').replace(/_/g, ' ').trim() || stem(name);
+// 이름이 숫자뿐이면 '포스터 1'처럼 보여준다
+const title = (name, label) => /^\d+$/.test(stem(name)) ? label + ' ' + Number(stem(name)) : stem(name).replace(/^\d+\s*[_.\-]\s*/, '').replace(/_/g, ' ').trim() || stem(name);
 
 function list(dir) {
   if (!fs.existsSync(dir)) return [];
@@ -30,20 +32,23 @@ function list(dir) {
 
 function build() {
   const media = {}, notes = [];
-  for (const [key, { dir, kind }] of Object.entries(FOLDERS)) {
+  for (const [key, { dir, kind, label }] of Object.entries(FOLDERS)) {
     const full = path.join(ROOT, '자료', dir);
     fs.mkdirSync(full, { recursive: true });
     const names = list(full);
     media[key] = [];
     for (const name of names) {
       const e = ext(name);
+      const twin = IMAGE.has(e) && names.some((n) => VIDEO.has(ext(n)) && stem(n) === stem(name));
+      if (twin && kind !== IMAGE) continue; // 같은 이름의 영상이 있으면 그 영상의 썸네일로만 쓴다
       if (!kind.has(e)) {
         // 영상과 이름이 같은 이미지는 썸네일, 같은 이름의 txt는 설명이나 주소
         const partner = names.some((n) => n !== name && kind.has(ext(n)) && stem(n) === stem(name));
-        if (!(partner && (e === '.txt' || IMAGE.has(e)))) notes.push(`건너뜀: ${dir}/${name} (${kind === VIDEO ? 'mp4, webm' : 'jpg, png, webp, gif, avif'}만 됩니다)`);
+        if (!(partner && (e === '.txt' || IMAGE.has(e)))) notes.push(`건너뜀: ${dir}/${name} (${[...kind].map((x) => x.slice(1)).join(', ')}만 됩니다)`);
         continue;
       }
-      const item = { src: url('자료', dir, name), title: title(name) };
+      const item = { src: url('자료', dir, name), title: title(name, label) };
+      if (VIDEO.has(e)) item.video = true;
       const text = names.find((n) => ext(n) === '.txt' && stem(n) === stem(name));
       if (text) {
         const value = fs.readFileSync(path.join(full, text), 'utf8').replace(/^﻿/, '').trim().slice(0, 300);
@@ -51,7 +56,7 @@ function build() {
         else if (/^https?:\/\/\S+$/i.test(value)) item.link = value;
         else notes.push(`주소 아님: ${dir}/${text} (https:// 로 시작하는 주소 한 줄만 적어주세요)`);
       }
-      if (kind === VIDEO) {
+      if (item.video) {
         const thumb = names.find((n) => IMAGE.has(ext(n)) && stem(n) === stem(name));
         if (thumb) item.poster = url('자료', dir, thumb);
       }
